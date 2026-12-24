@@ -1,0 +1,60 @@
+/* Shared photo hero and photo frames (Pods, Jewels). The photo sits right and fades into teal on the left */
+.hero {
+  position: relative; height: 100vh; min-height: 640px; overflow: hidden;
+  background: #002c33; color: var(--white);
+  display: flex; align-items: center; padding: 0 var(--margin);
+}
+.hero__photo {
+  position: absolute; top: 0; right: 0; width: 78%; height: 100%;
+  object-fit: cover; object-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%);
+  mask-image: linear-gradient(to right, transparent 0, #000 32%);
+  animation: settle 2.4s var(--ease) both;
+}
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 160px; z-index: 1; background: linear-gradient(rgba(0, 32, 38, .55), transparent); }
+.hero__copy { position: relative; z-index: 1; }
+.hero__copy h1 { font-size: clamp(64px, 9vw, 150px); }
+.hero__copy p { margin: 24px 0 40px; font-size: clamp(17px, 1.4vw, 21px); color: var(--teal-40); }
+.hero__copy > * { animation: rise-in 1.4s var(--ease) both; }
+.hero__copy p { animation-delay: .15s; }
+.hero__copy .btn { animation-delay: .3s; }
+.hero__hint {
+  position: absolute; left: var(--margin); bottom: 6vh; font-size: 12px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--teal-40); display: flex; align-items: center; gap: 14px;
+}
+.hero__hint::after { content: ""; width: 48px; height: 1px; background: currentColor; }
+
+@keyframes settle { from { transform: scale(1.08); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rise-in { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* A day with the pod: photo-led, one caption each */
+.day { background: var(--sand); padding: 18vh var(--margin); }
+.day h2 { font-size: clamp(40px, 5.4vw, 88px); margin-bottom: 8vh; }
+.day__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2vw; }
+
+.shot { position: relative; margin: 0; overflow: hidden; border-radius: 6px; background: #E9E2D6; }
+.shot--tall { aspect-ratio: 4 / 5; }
+.shot--wide { aspect-ratio: 3 / 2; }
+.shot--square { aspect-ratio: 1; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+.shot:hover img { transform: scale(1.04); }
+.shot figcaption {
+  position: absolute; left: 24px; bottom: 22px; z-index: 1;
+  font-weight: 800; font-size: clamp(20px, 2vw, 30px); letter-spacing: -0.02em; color: var(--white);
+}
+.shot:has(img)::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 40, 46, .55)); }
+
+/* Until a photo exists, the frame says which one it is waiting for */
+.shot:not(:has(img)) figcaption { color: var(--teal); }
+.shot:not(:has(img))::before {
+  content: "Photo: " attr(data-todo); position: absolute; top: 22px; left: 24px;
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-80);
+}
+
+.inside__top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; align-items: end; }
+
+@media (max-width: 760px) {
+  .hero { align-items: flex-end; padding-bottom: 14vh; }
+  .hero__photo { width: 100%; height: 72%; -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+  .day__grid, .inside__top { grid-template-columns: 1fr; }
+}

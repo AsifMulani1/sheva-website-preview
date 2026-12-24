@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sheva Cafe | Slow mornings, warm cups. Opening soon</title>
+  <meta name="description" content="Specialty coffee, fresh bakes and a table that feels like home. Sheva Cafe is opening soon.">
+  <meta name="theme-color" content="#00363D">
+  <link rel="preload" href="../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/photo-hero.css">
+  <link rel="stylesheet" href="../css/cafe.css">
+</head>
+<body>
+  <header class="nav" data-nav>
+    <a href="../" aria-label="Sheva home"><span class="logo logo--full nav__logo"></span></a>
+    <nav class="nav__links" aria-label="Main"><a href="#cup">The cup</a><a href="#craft">Craft</a><a href="#spots">The space</a></nav>
+    <a class="btn btn--ghost" href="#notify">Opening soon</a>
+  </header>
+
+  <main>
+    <section class="hero hero--cafe" id="top" data-dark>
+      <img class="hero__photo" src="../assets/photos/door-cafe.jpg" alt="A latte with cardamom and rose petals on a window table" width="1080" height="1920" fetchpriority="high">
+      <div class="hero__copy">
+        <span class="hero__tag">Opening soon</span>
+        <h1>Slow mornings,<br>warm cups.</h1>
+        <p>Come for one cup. Stay for the morning.</p>
+        <a class="btn btn--light" href="#notify">Get opening news</a>
+      </div>
+      <span class="hero__hint">Scroll</span>
+    </section>
+
+    <section class="cup" id="cup">
+      <p class="cup__kicker reveal">Planned for opening</p>
+      <h2 class="cup__notes">
+        <span class="reveal">Rose.</span>
+        <span class="reveal">Cardamom.</span>
+        <span class="reveal">Cocoa.</span>
+      </h2>
+      <p class="cup__name reveal">The Rose Cardamom Latte</p>
+    </section>
+
+    <section class="craft" id="craft" data-dark>
+      <ol>
+        <li class="reveal"><span>01</span><b>Source</b><p>Beans from growers we can name.</p></li>
+        <li class="reveal"><span>02</span><b>Prepare</b><p>Small batches, so it stays fresh.</p></li>
+        <li class="reveal"><span>03</span><b>Brew</b><p>Weighed, ground and tasted.</p></li>
+        <li class="reveal"><span>04</span><b>Serve</b><p>A warm cup, and no rush to leave.</p></li>
+      </ol>
+    </section>
+
+    <section class="spots" id="spots">
+      <h2 class="reveal">A place that feels like home.</h2>
+      <div class="spots__grid">
+        <figure class="shot shot--tall reveal" data-todo="window seat"><img src="../assets/photos/cafe-window.jpg" alt="A quiet window seat with a cup of coffee and a book" width="1080" height="1350" loading="lazy"><figcaption>The window seat</figcaption></figure>
+        <figure class="shot shot--tall reveal" data-todo="long table"><img src="../assets/photos/cafe-table.jpg" alt="Friends with coffee and bakes at a long wooden table" width="1080" height="1350" loading="lazy"><figcaption>The long table</figcaption></figure>
+        <figure class="shot shot--tall reveal" data-todo="counter"><img src="../assets/photos/cafe-counter.jpg" alt="A barista pouring latte art at the counter" width="1080" height="1350" loading="lazy"><figcaption>The counter</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="visit">
+      <div class="reveal"><span>Where</span><b>To be announced</b></div>
+      <div class="reveal"><span>When</span><b>Hours to be announced</b></div>
+    </section>
+
+    <section class="cta" id="notify" data-dark>
+      <h2 class="reveal">Be first through the door.</h2>
+      <form class="cta__form reveal" data-notify novalidate>
+        <input name="email" type="email" placeholder="Your email" aria-label="Email" autocomplete="email" required>
+        <button class="btn" type="submit">Notify me</button>
+        <p class="cta__msg" role="status" data-notify-msg></p>
+      </form>
+      <p class="cta__fine">Menu, location and plans may change before we open.</p>
+      <span class="logo logo--lotus cta__lotus" aria-hidden="true"></span>
+    </section>
+  </main>
+
+  <footer class="footer" data-dark>
+    <span class="logo logo--wordmark footer__mark" aria-label="Sheva"></span>
+    <nav aria-label="Sheva family"><a href="../">Sheva</a><a href="../jewels/">Jewels</a><a href="../alkaline-pods/">Alkaline Pods</a></nav>
+    <nav aria-label="Legal"><a href="https://thesheva.com/legal/privacy">Privacy</a><a href="https://thesheva.com/legal/terms">Terms</a></nav>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

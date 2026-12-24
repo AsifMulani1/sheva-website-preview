@@ -1,0 +1,52 @@
+/* Sheva Cafe page: hero, the signature cup, craft, the space, visit */
+.hero--cafe .hero__photo { object-position: 50% 55%; }
+.hero__tag {
+  display: inline-block; margin-bottom: 28px; padding: 8px 14px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(247, 243, 236, .14); backdrop-filter: blur(12px);
+}
+
+/* The signature cup: three notes, then its name */
+.cup { background: var(--sand); padding: 22vh var(--margin); }
+.cup__kicker { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-80); margin-bottom: 4vh; }
+.cup__notes { font-size: clamp(56px, 9vw, 150px); line-height: .98; letter-spacing: -0.05em; }
+.cup__notes span { display: block; }
+.cup__notes span:nth-child(2) { color: var(--teal-80); transition-delay: .1s; }
+.cup__notes span:nth-child(3) { color: var(--teal-40); transition-delay: .2s; }
+.cup__name { margin-top: 5vh; font-size: clamp(20px, 1.8vw, 28px); font-weight: 500; }
+
+/* Craft: four steps on teal */
+.craft { background: var(--teal); color: var(--white); padding: 18vh var(--margin); }
+.craft ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4vw; }
+.craft li { border-top: 2px solid var(--teal-40); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.craft li:nth-child(2) { transition-delay: .08s; } .craft li:nth-child(3) { transition-delay: .16s; } .craft li:nth-child(4) { transition-delay: .24s; }
+.craft span { font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--teal-40); }
+.craft b { font-size: clamp(28px, 2.8vw, 44px); letter-spacing: -0.03em; }
+.craft p { color: var(--teal-40); }
+
+/* The space: three photos */
+.spots { background: var(--white); padding: 18vh var(--margin); }
+.spots h2 { font-size: clamp(40px, 5.4vw, 88px); max-width: 9em; margin-bottom: 8vh; }
+.spots__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+.spots__grid .shot:nth-child(2) { transition-delay: .1s; } .spots__grid .shot:nth-child(3) { transition-delay: .2s; }
+
+/* Visit */
+.visit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4vw; padding: 14vh var(--margin); background: var(--sand); }
+.visit div { border-top: 2px solid var(--teal); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.visit span { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-80); }
+.visit b { font-size: clamp(26px, 2.6vw, 42px); letter-spacing: -0.03em; }
+
+@media (max-width: 900px) {
+  .craft ol { grid-template-columns: repeat(2, 1fr); row-gap: 6vh; }
+  .spots__grid, .visit { grid-template-columns: 1fr; }
+}
+
+/* The cafe headline is two long words; give it the left half to itself */
+@media (min-width: 761px) {
+  .hero--cafe .hero__photo { width: 60%; }
+  .hero--cafe .hero__copy h1 { font-size: clamp(52px, 6.4vw, 108px); }
+}
+@media (max-width: 760px) {
+  .hero--cafe .hero__copy h1 { font-size: 46px; }
+  .hero--cafe .hero__photo { height: 62%; }
+}

@@ -1,0 +1,54 @@
+/* Sheva Jewels page: hero, one statement, the collection, senses, privacy, facts */
+.hero--jewels .hero__photo { object-position: 50% 46%; }
+
+/* "Your phone is the only screen." */
+.only { background: var(--sand); padding: 22vh var(--margin); }
+.only p { font-weight: 800; font-size: clamp(48px, 7.6vw, 128px); line-height: 1.02; letter-spacing: -0.045em; }
+.only p + p { transition-delay: .12s; }
+.only em { font-style: normal; color: var(--teal-40); }
+
+/* Collection: three tall pieces with one line each */
+.collection { background: var(--white); padding: 18vh var(--margin); }
+.collection h2 { font-size: clamp(40px, 5.4vw, 88px); max-width: 9em; margin-bottom: 8vh; }
+.pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+.piece { margin: 0; }
+.piece:nth-child(2) { transition-delay: .1s; } .piece:nth-child(3) { transition-delay: .2s; }
+.shot--piece { aspect-ratio: 4 / 5; }
+.shot--piece::after { display: none; }
+.piece figcaption { display: flex; flex-direction: column; gap: 6px; padding-top: 22px; }
+.piece figcaption b { font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.03em; }
+.piece figcaption > span:last-child { color: var(--teal-80); }
+.piece__tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-80); }
+.piece__tag--later { color: var(--teal-40); }
+.finishes { list-style: none; display: flex; gap: 28px; padding: 0; margin: 7vh 0 0; font-size: 14px; font-weight: 500; color: var(--teal-80); }
+.finishes li { display: flex; align-items: center; gap: 10px; }
+.finishes i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 72, 81, .15); }
+
+/* Senses: six words on a quiet grid */
+.senses { background: var(--sand); padding: 18vh var(--margin); }
+.senses h2 { font-size: clamp(40px, 5.4vw, 88px); margin-bottom: 8vh; }
+.words { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(0, 72, 81, .16); }
+.words li {
+  padding: 5vh 0 5vh 0; border-bottom: 1px solid rgba(0, 72, 81, .16);
+  font-weight: 800; font-size: clamp(28px, 3.2vw, 52px); letter-spacing: -0.035em;
+  transition: color .5s, padding .6s var(--ease);
+}
+.words li:hover { color: var(--teal-80); padding-left: 16px; }
+
+/* Privacy */
+.private { background: var(--teal); color: var(--white); padding: 22vh var(--margin); }
+.private h2 { font-size: clamp(48px, 7vw, 120px); max-width: 8em; letter-spacing: -0.045em; }
+.private p { margin-top: 5vh; font-size: clamp(18px, 1.6vw, 24px); color: var(--teal-40); }
+
+/* Facts */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vw; padding: 14vh var(--margin); background: var(--white); }
+.facts div { border-top: 2px solid var(--teal); padding-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.facts div:nth-child(2) { transition-delay: .08s; } .facts div:nth-child(3) { transition-delay: .16s; } .facts div:nth-child(4) { transition-delay: .24s; }
+.facts b { font-size: clamp(24px, 2.4vw, 38px); letter-spacing: -0.03em; }
+.facts span { font-size: 14px; color: var(--teal-80); }
+
+@media (max-width: 900px) {
+  .pieces, .words { grid-template-columns: 1fr; }
+  .pieces { gap: 8vh; }
+  .facts { grid-template-columns: repeat(2, 1fr); row-gap: 6vh; }
+}
